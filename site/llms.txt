@@ -1,0 +1,7 @@
+# Awesome Free AI API
+
+> Verified free AI API and free LLM API tiers: permanent free tiers vs trial credits vs retired, limits, credit-card/signup requirements, OpenAI-compatible base URLs, Indonesia availability. Checked against primary provider sources. Maintained by Yan (@yanstd888), owner of supertoken.id and t.me/aiclub_id (disclosed).
+
+- [Dataset JSON](https://yanstd888.github.io/free-ai-api/data.json)
+- [Dataset CSV](https://yanstd888.github.io/free-ai-api/data.csv)
+- [Repository](https://github.com/yanstd888/free-ai-api)

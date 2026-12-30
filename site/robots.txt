@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yanstd888.github.io/free-ai-api/sitemap.xml

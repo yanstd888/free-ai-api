@@ -1,3 +1,5 @@
+![Awesome Free AI API — verified free tiers](assets/banner.png)
+
 # Awesome Free AI API
 
 Every **free AI API** and **free LLM API** tier in one verified dataset: permanent free tiers, trial credits, and providers whose free API is gone. Each entry shows the published limits, the catch, a link to the provider's own source, and the day it was last checked.

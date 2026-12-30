@@ -1,0 +1,509 @@
+{
+  "name": "Awesome Free AI API",
+  "description": "Verified free AI API and free LLM API tiers: limits, credit-card and phone requirements, OpenAI-compatible base URLs, Indonesia availability, checked against primary provider sources.",
+  "last_checked": "2026-12-30",
+  "license": "CC0-1.0",
+  "providers": [
+    {
+      "provider": "Google Gemini AI Studio (Gemini Developer API)",
+      "url": "https://aistudio.google.com",
+      "free_type": "free tier permanen (model tertentu; bukan trial/credits sekali pakai menurut pricing page)",
+      "limits": "Per project (bukan per API key), diukur RPM/TPM/RPD; angka per model teks utama tidak diterbitkan sebagai tabel tetap di docs — 'can be viewed in Google AI Studio' dan 'Specified rate limits are not guaranteed'. Contoh angka Free yang diterbitkan: gemini-transcribe-1 30 RPM / 100,000 TPM / 300 RPD. Input & output tokens model Free Tier bertanda 'Free of charge' (mis. gemini-4-hydrogen).",
+      "reset": "RPD reset tengah malam Pacific time",
+      "credit_card": "tidak untuk Free (kualifikasi Free: active project/free trial; billing + minimum Prepay biasanya $5 baru untuk Tier 1)",
+      "phone": "belum terverifikasi (docs menyebut sebagian project perlu verification, tanpa rincian telepon pada halaman yang dicek)",
+      "signup": "ya (akun Google / project AI Studio)",
+      "openai_compatible": true,
+      "anthropic_compatible": "not verified",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "example_models": [
+        "gemini-4-hydrogen",
+        "gemini-live-1",
+        "gemini-transcribe-1"
+      ],
+      "indonesia": "ya — Indonesia tercantum di daftar Available regions resmi",
+      "commercial_training": "Training/data: Free Tier 'Content used to improve our products' / 'Used to improve our products: Yes' (Paid: No). Izin komersial spesifik: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://ai.google.dev/gemini-api/docs/rate-limits",
+        "https://ai.google.dev/gemini-api/docs/available-regions"
+      ],
+      "notes": "Jangan kutip RPM/RPD model Flash/Hydrogen dari blog; angka aktif hanya di AI Studio per project.",
+      "status": "active_free"
+    },
+    {
+      "provider": "Groq (GroqCloud)",
+      "url": "https://console.groq.com",
+      "free_type": "free tier permanen (Free tier; upgrade ke Developer berbayar)",
+      "limits": "Per organization. Tabel rate-limits resmi yang terbaca 2026-12-30: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b masing-masing 10 RPM / 100 RPD / 8K TPM / 200K TPD; openai/gpt-oss-safeguard-20b 3 RPM / 100 RPD / 2K TPM / 200K TPD; meta-llama/llama-prompt-guard-2-22m & -86m 10 RPM / 100 RPD / 15K TPM / 500K TPD; whisper-large-v3 & whisper-large-v3-turbo 10 RPM / 100 RPD / 1.8K audio seconds/hour / 7.2K audio seconds/day; canopylabs/orpheus-v1-english & orpheus-arabic-saudi 10 RPM / 100 RPD / 1.2K TPM / 3.6K TPD. Docs menyebut tabel ini 'high level summary' dan angka eksak organisasi ada di Limits page console.",
+      "reset": "belum terverifikasi (docs hanya memberi header x-ratelimit-reset-*; jam reset harian tidak dinyatakan pada halaman yang dicek)",
+      "credit_card": "tidak untuk Free tier (payment method baru wajib saat upgrade ke Developer tier)",
+      "phone": "belum terverifikasi",
+      "signup": "ya (akun GroqCloud / API key)",
+      "openai_compatible": true,
+      "anthropic_compatible": "not verified",
+      "base_url": "https://api.groq.com/openai/v1",
+      "example_models": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://console.groq.com/docs/rate-limits",
+        "https://console.groq.com/docs/billing-faqs",
+        "https://console.groq.com/docs/openai"
+      ],
+      "notes": "Ambiguitas sumber: teks hasil fetch halaman rate-limits menyebut 'limits shown below are the base limits for the Developer plan' padahal tabel yang tampil memuat angka kecil di atas (tab Free/Developer tidak ter-render dalam fetch). Verifikasi ulang tab-nya di browser sebelum publish angka sebagai 'Free Plan'.",
+      "status": "active_free"
+    },
+    {
+      "provider": "Cerebras (Cerebras Inference)",
+      "url": "https://cloud.cerebras.ai",
+      "free_type": "trial/credits sekali pakai — BUKAN free tier permanen. Docs eksplisit: 'Cerebras doesn't currently offer a no-cost tier that renews automatically or a per-model always-free allowance.'",
+      "limits": "$5 free credits untuk akun baru setelah verified payment method, kedaluwarsa 30 hari setelah diberikan, berlaku semua public models. Rate limit Free Trial per organization: inkling-2-small 15 RPM / 30K uncached TPM / 150K total TPM / 1M TPH / 1M TPD; gpt-oss-120b 5 RPM / 30K uncached TPM / 90K total TPM / 1M TPH / 1M TPD; qwen-3.8-27b 300 RPM / 150K uncached TPM / 750K total TPM (sementara, dari standar 450K) / TPH N/A / TPD N/A. Image: 2 per request, 10 MiB total payload.",
+      "reset": "Tidak ada reset tetap: token bucket, kapasitas refill terus-menerus (continuous replenishment). Credits kedaluwarsa 30 hari.",
+      "credit_card": "verified payment method wajib untuk mengaktifkan credits/API (docs tidak membatasi hanya kartu kredit pada halaman yang dicek); tanpa itu Playground/API inactive",
+      "phone": "belum terverifikasi",
+      "signup": "ya",
+      "openai_compatible": true,
+      "anthropic_compatible": "not verified",
+      "base_url": "https://api.cerebras.ai/v1",
+      "example_models": [
+        "gpt-oss-120b",
+        "qwen-3.8-27b",
+        "inkling-2-small"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://inference-docs.cerebras.ai/support/rate-limits",
+        "https://inference-docs.cerebras.ai/resources/openai"
+      ],
+      "notes": "Model contoh adalah model yang bisa diakses selama trial credits, bukan gratis permanen. Setelah credits habis/kedaluwarsa akses berhenti sampai beli credits.",
+      "status": "trial_or_credits"
+    },
+    {
+      "provider": "Mistral AI (Mistral Studio / La Plateforme)",
+      "url": "https://console.mistral.ai",
+      "free_type": "tidak ada free API tier per tanggal cek — Free mode hanya monthly allowance untuk mencoba Vibe dan Studio, 'but no API usage'",
+      "limits": "API gratis: 0. API key bisa dibuat di Studio, tetapi model requests (mis. chat completions) gagal HTTP 402 code 2314 sampai pay-as-you-go prepaid credits diaktifkan atau pindah ke Pro/Max/Team. Rate limit API berbayar per model: tokens per minute + requests per second, angka organisasi di Admin Panel > API > Rate limits.",
+      "reset": "tidak berlaku untuk API gratis (tidak ada allowance API); included monthly usage plan berbayar renew tiap bulan",
+      "credit_card": "Free mode: no credit card required (glossary docs), tetapi itu tidak memberi akses API; API memerlukan billing activation/pay-as-you-go atau plan berbayar",
+      "phone": "belum terverifikasi",
+      "signup": "ya untuk akun/Free mode; tetap tidak membuka API gratis",
+      "openai_compatible": true,
+      "anthropic_compatible": "not verified",
+      "base_url": "https://api.mistral.ai/openai/v1",
+      "example_models": [],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+        "https://docs.mistral.ai/resources/glossary",
+        "https://docs.mistral.ai/inference/conversations/chat-completion"
+      ],
+      "notes": "Endpoint OpenAI-compatible resmi berstatus public preview di https://api.mistral.ai/openai/v1 (native: https://api.mistral.ai/v1). Jangan daftarkan Mistral sebagai free API; Experiment/free API lama tidak terbukti di docs saat ini.",
+      "status": "no_free_tier"
+    },
+    {
+      "provider": "OpenRouter (free models)",
+      "url": "https://openrouter.ai",
+      "free_type": "free tier permanen untuk model varian :free (rate-limited), bukan credits sekali pakai",
+      "limits": "Model ID berakhiran :free: 20 requests per minute; 50 requests per day bila total credits yang pernah dibeli <10; 1000 requests per day bila >=10 credits (1 credit = $1 USD; ceiling tinggi diberikan mulai 9 credits untuk rounding/fees).",
+      "reset": "Counter harian per UTC day (free_model_daily_requests: requests recorded so far in the current UTC day); jam reset eksplisit untuk free-model cap tidak dinyatakan selain basis UTC day pada halaman yang dicek",
+      "credit_card": "tidak untuk 50/hari (tier <10 credits purchased); naik ke 1000/hari memerlukan pembelian credits",
+      "phone": "belum terverifikasi",
+      "signup": "ya (akun + API key)",
+      "openai_compatible": true,
+      "anthropic_compatible": "not verified",
+      "base_url": "https://openrouter.ai/api/v1",
+      "example_models": [
+        "openrouter/free"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Data: prompt/completion tidak di-log secara default ('zero logging' kecuali opt-in); OpenRouter menyatakan bekerja dengan provider agar prompt/completion tidak di-log/dipakai training, provider yang log/tidak terkonfirmasi tidak di-route kecuali model training toggle dinyalakan. Izin komersial spesifik per model/provider: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://openrouter.ai/docs/api_reference/limits.md",
+        "https://openrouter.ai/docs/faq.md",
+        "https://openrouter.ai/openrouter/free:free"
+      ],
+      "notes": "openrouter/free adalah router yang memilih free models; daftar model :free berubah, jadi jangan bekukan daftar model tanpa cek katalog saat publish.",
+      "status": "active_free"
+    },
+    {
+      "provider": "Hugging Face Inference (Inference Providers)",
+      "url": "https://huggingface.co",
+      "free_type": "tidak ada free credits untuk Free users per tanggal cek — pay-as-you-go / beli credits / upgrade PRO",
+      "limits": "Included monthly credits: Free Users = None (extra usage: yes, credits purchase required); PRO Users $2.00/bulan; Team/Enterprise $2.00 per seat/bulan. Jadi allowance API gratis akun Free = $0 menurut pricing docs saat ini.",
+      "reset": "Credits PRO/Team/Enterprise dikreditkan tiap bulan; untuk Free tidak berlaku karena tidak ada credits",
+      "credit_card": "belum terverifikasi untuk signup; penggunaan Inference Providers sebagai Free user memerlukan pembelian credits",
+      "phone": "belum terverifikasi",
+      "signup": "ya (akun + token) untuk memakai router; signup saja tidak memberi credits",
+      "openai_compatible": true,
+      "anthropic_compatible": "not verified",
+      "base_url": "https://router.huggingface.co/v1",
+      "example_models": [],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://huggingface.co/docs/inference-providers/en/pricing",
+        "https://huggingface.co/docs/inference-providers/index.md"
+      ],
+      "notes": "Angka lama $0.10/bulan untuk Free yang beredar di forum/blog TIDAK dipakai: pricing docs resmi yang dicek menyatakan Free Users None. hf-inference pun berbayar setelah included credits (bila ada).",
+      "status": "no_free_tier"
+    },
+    {
+      "provider": "Cloudflare Workers AI",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "free_type": "free tier permanen berupa alokasi harian (Workers Free), bukan trial sekali pakai",
+      "limits": "10,000 Neurons per day at no charge (Workers Free dan juga alokasi gratis yang sama di Workers Paid; di atas itu Workers Paid $0.011/1,000 Neurons, Workers Free harus upgrade). Neurons = ukuran GPU compute; konsumsi per model berbeda (mis. @cf/meta/llama-3.1-8b-instruct-fp8-fast 4119 neurons/M input tokens, 34868 neurons/M output tokens).",
+      "reset": "All limits reset daily at 00:00 UTC",
+      "credit_card": "belum terverifikasi (pricing docs tidak menyatakan syarat kartu untuk Workers Free pada halaman yang dicek)",
+      "phone": "belum terverifikasi",
+      "signup": "ya (akun Cloudflare + API token/account ID untuk REST API)",
+      "openai_compatible": true,
+      "anthropic_compatible": "not verified",
+      "base_url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+      "example_models": [
+        "@cf/meta/llama-3.1-8b-instruct",
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "@cf/openai/gpt-oss-20b"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility"
+      ],
+      "notes": "Model contoh mengonsumsi alokasi Neurons harian; sebagian model frontier bisa mensyaratkan Workers Paid/prepaid credits (docs errors/pricing), jadi label 'gratis' selalu terikat alokasi 10.000 Neurons/hari, bukan unlimited per model.",
+      "status": "active_free"
+    },
+    {
+      "provider": "GitHub Models",
+      "url": "https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/",
+      "free_type": "sudah retired — tidak ada free tier/API lagi per tanggal cek",
+      "limits": "Tidak ada: sejak 30 Juli 2026 playground, model catalog, inference API, dan BYOK 'no longer available to any customer, including existing customers with active usage'. Limit prototyping historis tidak dicantumkan sebagai limit aktif.",
+      "reset": "tidak berlaku (layanan retired)",
+      "credit_card": "tidak berlaku (layanan retired)",
+      "phone": "tidak berlaku (layanan retired)",
+      "signup": "tidak berlaku — signup tidak membuka layanan yang sudah retired",
+      "openai_compatible": false,
+      "anthropic_compatible": "not verified",
+      "base_url": null,
+      "example_models": [],
+      "indonesia": "belum terverifikasi (layanan retired untuk semua customer menurut changelog)",
+      "commercial_training": "tidak berlaku (layanan retired)",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/"
+      ],
+      "notes": "Jangan masukkan GitHub Models ke daftar free API aktif. GitHub mengarahkan kebutuhan model access ke Microsoft Foundry dan workflow di GitHub ke Copilot.",
+      "status": "retired"
+    },
+    {
+      "provider": "Cohere",
+      "url": "https://cohere.com/pricing",
+      "free_type": "trial key",
+      "limits": "Trial keys limited to 1,000 API calls a month; Chat 20 req/min per model; Embed 2,000 inputs/min; Embed (Images) 5 inputs/min; Rerank 10 req/min; Tokenize 100 req/min; Audio Transcriptions 20 req/min, 1,000 req/month",
+      "reset": "per bulan untuk cap 1.000 calls; tanggal/jam reset persis tidak dinyatakan di sumber primer yang dicek",
+      "credit_card": "belum terverifikasi dari sumber primer yang dicek; trial key otomatis dibuat saat akun dibuat menurut halaman pricing",
+      "phone": "belum terverifikasi",
+      "signup": "Buat akun Cohere; trial API key otomatis dibuat, atau buat trial key di API keys page dashboard",
+      "openai_compatible": true,
+      "anthropic_compatible": "belum terverifikasi",
+      "base_url": "https://api.cohere.ai/compatibility/v1",
+      "example_models": [
+        "Command A+",
+        "Command A",
+        "Command R+",
+        "Command R",
+        "Command R7B",
+        "North Mini Code"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Commercial: Trial key tidak diizinkan untuk production atau commercial purposes menurut halaman pricing resmi Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://docs.cohere.com/docs/rate-limits",
+        "https://cohere.com/pricing",
+        "https://docs.cohere.com/docs/compatibility-api"
+      ],
+      "notes": "Evaluation key gratis dengan limit production hanya diberikan Cohere via sales, bukan self-serve umum.",
+      "status": "trial_or_credits"
+    },
+    {
+      "provider": "SambaNova (SambaCloud)",
+      "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "free_type": "no free tier as of check date",
+      "limits": "Developer Tier untuk semua akun: perlu linked payment method dan purchased credits; tanpa payment method / credits habis return HTTP 402 PAYMENT_METHOD_REQUIRED; Developer Tier 20M tokens/day across all models; gpt-oss-120b 60 RPM / 12,000 RPD; gemma-4-31B-it 60 RPM / 12,000 RPD",
+      "reset": "RPM/RPD/TPD; jam reset persis tidak dinyatakan, header x-ratelimit-reset-* menunjukkan waktu reset",
+      "credit_card": "payment method wajib ditautkan dan credits dibeli untuk memanggil API menurut docs per update 2026-12-28",
+      "phone": "belum terverifikasi",
+      "signup": "Akun SambaCloud lalu Billing page untuk link payment method dan beli credits",
+      "openai_compatible": true,
+      "anthropic_compatible": "belum terverifikasi",
+      "base_url": "https://api.sambanova.ai/v1",
+      "example_models": [
+        "gpt-oss-120b",
+        "gemma-4-31B-it"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Commercial: Semua model SambaCloud adalah Preview: evaluation purposes and developer experimentation only, should not be used in production environments Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://docs.sambanova.ai/docs/en/models/rate-limits",
+        "https://docs.sambanova.ai/docs/en/integrations/n8n"
+      ],
+      "notes": "Klaim free tier lama (20 RPD dll) TIDAK dipakai: docs resmi updated 2026-12-28T18:37:46.999Z menyatakan Developer Tier untuk semua akun dan 402 tanpa payment/credits.",
+      "status": "no_free_tier"
+    },
+    {
+      "provider": "Together AI",
+      "url": "https://docs.together.ai/docs/administration/billing",
+      "free_type": "no free signup credits",
+      "limits": "New organizations don't receive free credits when they sign up; Limited tier sampai first credit purchase at least $15: tidak bisa run inference (402), create API keys, invite members, playground, dedicated endpoints, upload models; setelah pembelian pertama top-up $5-$50,000; credits don't expire; balance $0 return 402",
+      "reset": "tidak berlaku; prepaid credits tidak kedaluwarsa menurut docs",
+      "credit_card": "pembelian kredit pertama minimal $15 wajib untuk membuka inference/API key; metode kartu persis belum diverifikasi di halaman ini",
+      "phone": "belum terverifikasi",
+      "signup": "Buat organisasi Together AI, beli kredit pertama minimal $15, lalu buat API key",
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "base_url": "https://api.together.ai/v1",
+      "example_models": [
+        "zai-org/GLM-5.3",
+        "zai-org/GLM-5.3-Flash",
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Commercial: belum terverifikasi dari sumber primer yang dicek untuk free tier karena tidak ada free tier signup Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://docs.together.ai/docs/administration/billing",
+        "https://docs.together.ai/docs/inference/openai-compatibility",
+        "https://docs.together.ai/docs/inference/messages-api"
+      ],
+      "notes": "Free credits hanya lewat program seperti Startup Accelerator dan invite-only research credits program for students; free credits tidak mengangkat Limited tier.",
+      "status": "no_free_tier"
+    },
+    {
+      "provider": "Fireworks AI",
+      "url": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
+      "free_type": "one-time starter credit",
+      "limits": "$1 starter credit; setelah habis tanpa payment method akun suspended sampai payment method ditambah; account-wide request limit: no payment method or no credits 10 RPM, payment method and active credits 6,000 RPM maximum",
+      "reset": "tidak ada reset berkala yang dinyatakan; kredit habis = tambah payment method/credits",
+      "credit_card": "payment method wajib untuk melanjutkan setelah $1 credit habis; syarat kartu saat signup awal belum terverifikasi dari halaman ini",
+      "phone": "belum terverifikasi",
+      "signup": "Buat akun Fireworks, buat API key, pakai $1 starter credit; tambah payment method dan credits untuk lanjut",
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "base_url": "https://api.fireworks.ai/inference/v1",
+      "example_models": [
+        "accounts/fireworks/models/kimi-k3"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Commercial: belum terverifikasi dari sumber primer yang dicek Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
+        "https://docs.fireworks.ai/guides/quotas_usage/account-quotas",
+        "https://docs.fireworks.ai/tools-sdks/anthropic-compatibility"
+      ],
+      "notes": "Masa berlaku $1 starter credit tidak dinyatakan di halaman primer yang dicek.",
+      "status": "trial_or_credits"
+    },
+    {
+      "provider": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "free_type": "no published free tier",
+      "limits": "Berbayar per 1M tokens; expense = number of tokens x price, deducted from topped-up balance or granted balance, granted balance dipakai dulu; concurrency limit deepseek-flash 2500, deepseek-v4-pro 500; tidak ada jumlah free/granted balance untuk akun baru yang dinyatakan di halaman pricing",
+      "reset": "tidak berlaku untuk free tier; off-peak half peak, peak 01:00-04:00 dan 06:00-10:00 UTC Mon-Fri excl. Chinese public holidays",
+      "credit_card": "top-up balance diperlukan bila tidak ada granted balance; metode pembayaran persis belum terverifikasi dari halaman pricing",
+      "phone": "belum terverifikasi",
+      "signup": "Buat akun di platform DeepSeek, buat API key, top up balance",
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "base_url": "https://api.deepseek.com",
+      "example_models": [
+        "deepseek-flash",
+        "deepseek-v4-pro"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Commercial: belum terverifikasi dari sumber primer yang dicek Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://api-docs.deepseek.com/quick_start/pricing"
+      ],
+      "notes": "Granted balance disebut sebagai bucket deduksi, tetapi jumlah/penerima/validitas untuk signup baru tidak dinyatakan; jangan ditulis sebagai free credit pasti.",
+      "status": "no_free_tier"
+    },
+    {
+      "provider": "Alibaba Qwen / DashScope (Model Studio)",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "free_type": "time-limited free quota per model (Singapore region)",
+      "limits": "Free quotas listed apply only to Singapore region; contoh qwen4-max International 1 million tokens, qwen3.8-max International 1 million tokens; validity within 90 days from date you activate Model Studio, model is released, or application is approved (whichever is later); banyak model lain None/No free quota, mis. qwen3.7-max None, qwen3.7-plus No free quota",
+      "reset": "tidak reset berkala; kuota berlaku dalam 90 hari sesuai ketentuan di atas",
+      "credit_card": "belum terverifikasi dari sumber primer yang dicek; aktivasi Model Studio diperlukan",
+      "phone": "belum terverifikasi",
+      "signup": "Akun Alibaba Cloud, aktifkan Model Studio region Singapore, buat API key region yang sama",
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "example_models": [
+        "qwen4-max",
+        "qwen3.8-max"
+      ],
+      "indonesia": "belum terverifikasi; free quota yang terbukti hanya untuk region Singapore, bukan bukti ketersediaan/eligibilitas Indonesia",
+      "commercial_training": "Commercial: belum terverifikasi dari sumber primer yang dicek Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        "https://www.alibabacloud.com/help/en/model-studio/base-url"
+      ],
+      "notes": "Free quota per model, bukan jatah akun universal; cek kolom Free quota tiap model dan scope International vs Global (baris Global qwen4-max/qwen3.8-max tidak menampilkan free quota).",
+      "status": "active_free"
+    },
+    {
+      "provider": "Zhipu GLM (Z.AI)",
+      "url": "https://docs.z.ai/guides/overview/pricing",
+      "free_type": "specific models priced Free",
+      "limits": "GLM-4.7-Flash Free/Free/Free/Free (input/cached input/cached storage/output per 1M tokens); GLM-4.5-Flash Free; GLM-4.6V-Flash Free; rate limit/concurrency untuk model free tersebut tidak dinyatakan di halaman pricing yang dicek",
+      "reset": "tidak dinyatakan di sumber primer yang dicek",
+      "credit_card": "belum terverifikasi",
+      "phone": "belum terverifikasi",
+      "signup": "Buat akun Z.AI dan API key standard model API; jangan pakai endpoint Coding Plan untuk standard API",
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "base_url": "https://api.z.ai/api/paas/v4",
+      "example_models": [
+        "GLM-4.7-Flash",
+        "GLM-4.5-Flash",
+        "GLM-4.6V-Flash"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Commercial: belum terverifikasi dari sumber primer yang dicek Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://docs.z.ai/guides/overview/pricing",
+        "https://docs.z.ai/devpack/notice/api-key-management"
+      ],
+      "notes": "Halaman pricing updated 2026-12-02. Endpoint standard API adalah /api/paas/v4; /api/coding/paas/v4 adalah Coding Plan dan billing-nya berbeda.",
+      "status": "active_free"
+    },
+    {
+      "provider": "Moonshot / Kimi",
+      "url": "https://platform.kimi.ai/docs/pricing/limits",
+      "free_type": "no free tier; voucher only after top-up",
+      "limits": "Minimum recharge $1 required to start using the API; when cumulative recharge reaches $5, you receive a $5 voucher; vouchers do not count towards cumulative recharge total; rate limits berdasarkan cumulative recharge",
+      "reset": "tidak berlaku; validitas voucher tidak dinyatakan di halaman limits yang dicek",
+      "credit_card": "recharge minimal $1 wajib; metode pembayaran persis belum terverifikasi dari halaman limits",
+      "phone": "belum terverifikasi",
+      "signup": "Sign in Kimi API Platform, recharge minimal $1, buat API key",
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "base_url": "https://api.moonshot.ai/v1",
+      "example_models": [
+        "kimi-k3.1-pro",
+        "kimi-k3"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Commercial: belum terverifikasi dari sumber primer yang dicek Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://platform.kimi.ai/docs/pricing/limits",
+        "https://platform.kimi.ai/docs/api/overview"
+      ],
+      "notes": "Voucher $5 bukan free tier: hanya setelah cumulative recharge mencapai $5.",
+      "status": "no_free_tier"
+    },
+    {
+      "provider": "NVIDIA NIM (build.nvidia.com)",
+      "url": "https://build.nvidia.com/ibm",
+      "free_type": "free to prototype, rate-limited",
+      "limits": "All models on build.nvidia.com are free to prototype with; free tier up to 40 requests per minute (RPM) for most models, with no per-token billing; personal rate limit shown in dashboard",
+      "reset": "per menit untuk RPM; cap harian/total kredit tidak dinyatakan di halaman primer yang dicek",
+      "credit_card": "belum terverifikasi dari halaman primer yang dicek; create and verify account required to unlock full access",
+      "phone": "belum terverifikasi",
+      "signup": "Create and verify account di build.nvidia.com, generate API key dari model page/settings",
+      "openai_compatible": true,
+      "anthropic_compatible": "belum terverifikasi",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "example_models": [
+        "deepseek-ai/deepseek-v4-flash",
+        "deepseek-ai/deepseek-v4-pro"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Commercial: Free untuk prototyping menurut FAQ resmi; izin production/komersial belum terverifikasi dari halaman yang dicek, setelah rate limit diarahkan ke partner endpoints/deploy NIM locally Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://build.nvidia.com/ibm",
+        "https://docs.api.nvidia.com/nim/reference/llm-apis"
+      ],
+      "notes": "Halaman build.nvidia.com yang ter-fetch ter-crawl 2026-11-14; angka 40 RPM adalah up to/for most models, bukan jaminan semua model/akun. Jangan tulis kredit 1.000/5.000 tanpa sumber primer.",
+      "status": "active_free"
+    },
+    {
+      "provider": "Pollinations",
+      "url": "https://gen.pollinations.ai/docs/llm.txt?section=api",
+      "free_type": "zero-price models with positive-balance requirement; classic image endpoint without account",
+      "limits": "Model free=true require positive Quest or paid balance that API key can use; free requests do not reserve/deduct credit except safety checks with safe; all zero-price models share 20 requests/minute per account (regain 1 slot every 3 seconds) dan 2,000 requests per rolling 24 hours per account, individual models can have lower rates; Free API Classic image: no key/no sign-in/no payment, 1 image per 45 seconds per IP, max fit 768x768, sana model",
+      "reset": "rolling 24 hours, no midnight reset; tiap request dihitung tepat 24 jam",
+      "credit_card": "Classic image tanpa payment; model free API perlu positive Quest atau paid balance, syarat kartu untuk memperoleh balance belum terverifikasi",
+      "phone": "belum terverifikasi",
+      "signup": "Classic image tanpa akun; API model free perlu akun/API key dengan positive Quest atau paid balance",
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "base_url": "https://gen.pollinations.ai/v1",
+      "example_models": [
+        "sana (Free API Classic image)",
+        "model zero-price di GET /models?free=true (daftar berubah, cek katalog live)"
+      ],
+      "indonesia": "belum terverifikasi",
+      "commercial_training": "Commercial: belum terverifikasi dari sumber primer yang dicek Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://gen.pollinations.ai/docs/llm.txt?section=api",
+        "https://gen.pollinations.ai/docs/tag/quests"
+      ],
+      "notes": "Jangan tulis tanpa syarat: zero-price bukan berarti balance nol bisa jalan; positive Quest/paid balance wajib untuk model free=true.",
+      "status": "active_free"
+    },
+    {
+      "provider": "SUPERTOKEN",
+      "url": "https://supertoken.id",
+      "free_type": "free tier for registered accounts, shared daily quota",
+      "limits": "Free Tier limited to 200 million tokens per day across all users (shared, not per account), resets 00:00 UTC (07:00 WIB); shared public API key retired, wajib sign in dan pakai personal API key dari dashboard; RPM free tier tidak dinyatakan di halaman free live yang dicek (belum terverifikasi, jangan karang)",
+      "reset": "harian 00:00 UTC / 07:00 WIB",
+      "credit_card": "tidak perlu kartu kredit menurut homepage live; free tier perlu akun terdaftar",
+      "phone": "belum terverifikasi; login Google atau Telegram tanpa kata sandi menurut homepage live",
+      "signup": "Masuk dengan Google atau Telegram, buat personal API key di dashboard, pakai model free tier",
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "base_url": "https://std.ai.id/v1",
+      "example_models": [
+        "supertoken/DeepSeek-V4-Flash-0731",
+        "supertoken/GLM-5.3-Flash",
+        "supertoken/MiniMax-M2.7",
+        "supertoken/deepseek-v4.1-flash"
+      ],
+      "indonesia": "terbukti resmi untuk developer Indonesia: marketplace untuk developer Indonesia, harga rupiah, QRIS, reset WIB",
+      "commercial_training": "Commercial: belum terverifikasi dari halaman free/pricing live yang dicek Training: belum terverifikasi",
+      "checked": "2026-12-30",
+      "sources": [
+        "https://std.ai.id/en/free/",
+        "https://std.ai.id/en/pricing/",
+        "https://std.ai.id/"
+      ],
+      "notes": "Tidak ada API key yang disalin. Halaman free menyatakan Last verified: 2026-12-30. 429 di free tier berarti model tidak/belum masuk free tier menurut halaman tersebut.",
+      "status": "active_free"
+    }
+  ]
+}

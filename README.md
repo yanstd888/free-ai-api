@@ -6,7 +6,7 @@ Every **free AI API** and **free LLM API** tier in one verified dataset: permane
 
 [![Providers](https://img.shields.io/badge/providers-19-black?style=flat-square)](data.json) [![Active free](https://img.shields.io/badge/active%20free-9-brightgreen?style=flat-square)](#free-ai-api-tiers-that-are-actually-free) [![Verified](https://img.shields.io/badge/verified-2026--12--30-blue?style=flat-square)](CHANGELOG.md) [![License: CC0](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE) [![Telegram](https://img.shields.io/badge/telegram-%40aiclub__id-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/aiclub_id)
 
-**[Website](https://yanstd888.github.io/free-ai-api/)** | [JSON data](data.json) | [CSV data](data.csv) | [Changelog](CHANGELOG.md) | [Weekly updates on Telegram](https://t.me/aiclub_id)
+**[Website](https://freeaiapi.cloud/)** | [JSON data](data.json) | [CSV data](data.csv) | [Changelog](CHANGELOG.md) | [Weekly updates on Telegram](https://t.me/aiclub_id)
 
 ## The receipt
 
@@ -48,7 +48,7 @@ Most free LLM API lists go stale: limits shrink, free tiers become trials, and r
 
 ## Free AI API tiers that are actually free
 
-Permanent or recurring free tiers verified on 2026-12-30. 9 providers. [Search and filter them on the website](https://yanstd888.github.io/free-ai-api/).
+Permanent or recurring free tiers verified on 2026-12-30. 9 providers. [Search and filter them on the website](https://freeaiapi.cloud/).
 
 | Service | What's free | Limits | Needs | API | Checked |
 | --- | --- | --- | --- | --- | --- |

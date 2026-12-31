@@ -23,6 +23,7 @@ jobs:
           mkdir -p _site
           cp -r site/* _site/
           cp data.json data.csv _site/
+          cp site/CNAME _site/CNAME
           mkdir -p _site/assets && cp assets/banner.png assets/social-preview.png _site/assets/
           python3 -c "import json; d=json.load(open('data.json')); print('providers:', len(d['providers']))"
       - uses: actions/configure-pages@v5
